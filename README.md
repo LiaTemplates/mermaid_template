@@ -85,6 +85,7 @@ __Overview:__
 2. Use the inline Macro to generate graphs `@mermaid`
 3. Use the Block-Macro notation `@mermaid`
 4. Dynamically generate graphs `@mermaid_eval`
+5. Examples of typical diagram types
 
 ## Plain - HTML
 
@@ -215,3 +216,173 @@ sequenceDiagram
     John-->>-Alice: I feel great!
 ```
 @mermaid_eval
+
+
+## Examples
+
+                              --{{0}}--
+Mermaid supports many diagram types. The following slides show the most
+common ones. Copy a block into your course and adapt it, all of them work with
+`@mermaid` as well as with `@mermaid_eval`. More examples can be found in the
+[mermaid docs](https://mermaid.js.org/intro/).
+
+### Flowchart
+
+```mermaid @mermaid
+flowchart LR
+    Start([Start]) --> Input[/Read number n/]
+    Input --> Check{n > 0?}
+    Check -- yes --> Pos[Print positive]
+    Check -- no --> Neg[Print not positive]
+    Pos --> End([End])
+    Neg --> End
+```
+
+### Sequence Diagram
+
+```mermaid @mermaid
+sequenceDiagram
+    actor Student
+    participant Browser
+    participant Server
+    Student->>Browser: open course
+    Browser->>Server: GET README.md
+    Server-->>Browser: Markdown
+    Note right of Browser: LiaScript renders<br/>the course
+    Browser-->>Student: slides
+```
+
+### Class Diagram
+
+```mermaid @mermaid
+classDiagram
+    class Animal {
+        +String name
+        +int age
+        +makeSound() void
+    }
+    class Dog {
+        +fetch() void
+    }
+    class Cat {
+        +climb() void
+    }
+    Animal <|-- Dog
+    Animal <|-- Cat
+```
+
+### State Diagram
+
+```mermaid @mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Running : start
+    Running --> Paused : pause
+    Paused --> Running : resume
+    Running --> Idle : stop
+    Running --> [*] : done
+```
+
+### Entity Relationship
+
+```mermaid @mermaid
+erDiagram
+    STUDENT ||--o{ ENROLLMENT : has
+    COURSE ||--o{ ENROLLMENT : includes
+    STUDENT {
+        int id PK
+        string name
+    }
+    COURSE {
+        int id PK
+        string title
+    }
+    ENROLLMENT {
+        int student_id FK
+        int course_id FK
+        date since
+    }
+```
+
+### Gantt Chart
+
+```mermaid @mermaid
+gantt
+    title Course project
+    dateFormat YYYY-MM-DD
+    axisFormat %d.%m.
+    tickInterval 1week
+    section Planning
+        Topic selection   :a1, 2025-03-01, 7d
+        Outline           :a2, after a1, 5d
+    section Writing
+        Draft             :b1, after a2, 14d
+        Review            :b2, after b1, 7d
+    section Release
+        Publish           :milestone, after b2, 0d
+```
+
+### Pie Chart
+
+```mermaid @mermaid
+pie title Time spent learning
+    "Reading" : 40
+    "Exercises" : 35
+    "Videos" : 15
+    "Discussion" : 10
+```
+
+### Mindmap
+
+```mermaid @mermaid
+mindmap
+  root((LiaScript))
+    Markdown
+      Quizzes
+      Animations
+    Code
+      Execution
+      Templates
+    Export
+      SCORM
+      PDF
+```
+
+### Timeline
+
+```mermaid @mermaid
+timeline
+    title History of the Web
+    1991 : First website
+    1995 : JavaScript
+    2008 : HTML5 draft
+    2015 : ES6
+```
+
+### Git Graph
+
+```mermaid @mermaid
+gitGraph
+    commit
+    branch feature
+    checkout feature
+    commit
+    commit
+    checkout main
+    commit
+    merge feature
+    commit
+```
+
+### Kanban
+
+```mermaid @mermaid
+kanban
+  todo[Todo]
+    t1[Write slides]
+    t2[Add quiz]
+  doing[In progress]
+    d1[Record narration]
+  done[Done]
+    f1[Choose topic]
+```
