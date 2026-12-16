@@ -2,7 +2,7 @@
 
 author:   André Dietrich
 email:    LiaScript@web.de
-version:  0.2.0
+version:  0.2.1
 language: en
 narrator: US English Female
 
@@ -12,6 +12,17 @@ script:   https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js
 @onload
 // suppressErrorRendering: otherwise mermaid appends an error SVG to the page body
 mermaid.initialize({ startOnLoad: false, suppressErrorRendering: true });
+
+// dark mode and the (always black) terminal of @mermaid_eval: invert the diagrams via CSS,
+// so they switch live and stay readable with any mermaid theme
+// (injected from JS, because @style is not shared with importing courses)
+const style = document.createElement("style");
+style.textContent = `
+  :root.lia-variant-dark svg[id^="graphDiv"],
+  .lia-code-terminal svg[id^="graphDiv"] { filter: invert(1) hue-rotate(180deg); }
+  :root.lia-variant-dark output:has(svg[id^="graphDiv"]) { background: transparent !important; }
+`;
+document.head.appendChild(style);
 @end
 
 @mermaid: @mermaid_(@uid,```@0```)
@@ -76,7 +87,7 @@ Which will be updated and might come with breaking changes:
 
 or use this specific version and you course will be stable:
 
-`import: https://raw.githubusercontent.com/LiaTemplates/mermaid_template/0.2.0/README.md`
+`import: https://raw.githubusercontent.com/LiaTemplates/mermaid_template/0.2.1/README.md`
 
 
 __Overview:__
