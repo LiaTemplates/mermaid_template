@@ -2,15 +2,16 @@
 
 author:   André Dietrich
 email:    LiaScript@web.de
-version:  0.1.4
+version:  0.2.0
 language: en
 narrator: US English Female
 
-script:   https://cdn.jsdelivr.net/npm/mermaid@10.5.0/dist/mermaid.min.js
+script:   https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js
 
 
 @onload
-mermaid.initialize({ startOnLoad: false });
+// suppressErrorRendering: otherwise mermaid appends an error SVG to the page body
+mermaid.initialize({ startOnLoad: false, suppressErrorRendering: true });
 @end
 
 @mermaid: @mermaid_(@uid,```@0```)
@@ -18,10 +19,16 @@ mermaid.initialize({ startOnLoad: false });
 @mermaid_
 <script run-once="true" modify="false" style="display:block; background: white">
 async function draw () {
-    const graphDefinition = `@1`;
-    const { svg } = await mermaid.render('graphDiv_@0', graphDefinition);
-    send.lia("HTML: "+svg);
-    send.lia("LIA: stop")
+  try {
+    const { svg } = await mermaid.render('graphDiv_@0', `@'1`);
+    send.lia("HTML: " + svg);
+  } catch (e) {
+    const pre = document.createElement("pre");  // textContent escapes the message
+    pre.style.color = "red";
+    pre.textContent = e.message;
+    send.lia("HTML: " + pre.outerHTML);
+  }
+  send.lia("LIA: stop");
 };
 
 draw()
@@ -34,10 +41,13 @@ draw()
 @mermaid_eval_
 <script>
 async function draw () {
-    const graphDefinition = `@input`;
-    const { svg } = await mermaid.render('graphDiv_@0', graphDefinition);
+  try {
+    const { svg } = await mermaid.render('graphDiv_@0', `@'input`);
     console.html(svg);
-    send.lia("LIA: stop")
+  } catch (e) {
+    console.error(e.message);
+  }
+  send.lia("LIA: stop");
 };
 
 draw()
@@ -54,19 +64,19 @@ draw()
 This is a simple template for including [mermaidJS](https://github.com/knsv/mermaid)
 graphs into LiaScript.
 
-* See the mermaid docs [here...](https://mermaidjs.github.io/)
-* See the Github version of this document [here...](https://github.com/liaScript/mermaid_template)
-* See the LiaScript version of this document [here...](https://liascript.github.io/?https://raw.githubusercontent.com/liaScript/mermaid_template/master/README.md)
+* See the mermaid docs [here...](https://mermaid.js.org/)
+* See the Github version of this document [here...](https://github.com/LiaTemplates/mermaid_template)
+* See the LiaScript version of this document [here...](https://liascript.github.io/course/?https://raw.githubusercontent.com/LiaTemplates/mermaid_template/master/README.md)
 
 To use these macros within your document, simply import it into LiaScript via:
 
 Which will be updated and might come with breaking changes:
 
-`import: https://raw.githubusercontent.com/liaScript/mermaid_template/master/README.md`
+`import: https://raw.githubusercontent.com/LiaTemplates/mermaid_template/master/README.md`
 
 or use this specific version and you course will be stable:
 
-`import: https://raw.githubusercontent.com/LiaTemplates/mermaid_template/0.1.4/README.md`
+`import: https://raw.githubusercontent.com/LiaTemplates/mermaid_template/0.2.0/README.md`
 
 
 __Overview:__
